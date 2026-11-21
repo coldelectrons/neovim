@@ -1,6 +1,0 @@
-{
-  plugins.nui = {
-    enable = true;
-  };
-}
-
