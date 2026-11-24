@@ -12,6 +12,66 @@
       inherit (lib.nixvim) mkRaw;
     in
     {
+			extraPackages = with pkgs; [
+        #nixfmt
+				alejandra
+				clang-tools
+			];
+
+			extraPlugins = with pkgs.vimPlugins; [
+				actions-preview-nvim
+			];
+
+			# extraConfigLua = ''
+			#   		do
+			#   			require("actions-preview").setup({
+			#   				diff = {
+			#   					ignore_whitespace = true,
+			#   				},
+			#   				highlight_command = {
+			#   					require("actions-preview.highlight").diff_highlight()
+			#   				},
+			#   				backend = { "telescope" },
+			#   			})
+			#   		end
+			#   	'';
+			#
+			# extraConfigLuaPre = ''
+			#   do
+			#     local diagnostic_signs = { Error = "", Warn = "", Hint = "", Info = "" }
+			#
+			#     for type, icon in pairs(diagnostic_signs) do
+			#       local hl = "DiagnosticSign" .. type
+			#       vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
+			#     end
+			#
+			#     vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
+			#       underline = true,
+			#       update_in_insert = true,
+			#       virtual_text = { spacing = 4, prefix = "●" },
+			#       severity_sort = true,
+			#     })
+			#   end
+			# '';
+
+
+			autoCmd = [
+				{
+					event = [
+						"BufRead"
+						"BufNewFile"
+					];
+					pattern = [
+						"*.txt"
+						"*.md"
+						"*.tex"
+						"LICENSE"
+					];
+					command = "setlocal spell";
+				}
+			];
+
+
       plugins = {
         #LspProgress
         fidget = {
@@ -44,12 +104,30 @@
           };
         };
 
-        lspconfig = {
+			lspkind = {
+				enable = true;
+				settings = {
+					maxwidth = 50;
+					# ellipsis_char = "...";
+					/* symbol_map = {
+						Copilot = "";
+					}; */
+				};
+			};
+
+			lsp-format = {
+				enable = true;
+				lspServersToEnable = [
+					"nil"
+					"luals"
+					#"clangd" # WARN very disruptive in other's codebase
+				];
+			};
+
+			lspconfig = {
           enable = true;
         };
       };
-
-      #: extraPackages = with pkgs; [ alejandra ]; # nixfmt
 
       #INFO: According to docs, `config.plugins.lsp = {};` is deprecated,
       #: lspconfig (small) will move to `config.plugins.lspconfig = {};`, and
@@ -128,7 +206,7 @@
             (map_func "<leader>j" "vim.diagnostic.jump({ count=1, float=true })" { desc = "diagnostic prev"; })
             (map_func "<leader>lx" "vim.cmd('LspStop') " { desc = "stop"; })
             (map_func "<leader>ls" "vim.cmd('LspStart') " { desc = "start"; })
-            (map_func "<leader>ls" "vim.cmd('LspRestart') " { desc = "restart"; })
+            (map_func "<leader>lr" "vim.cmd('LspRestart') " { desc = "restart"; })
 
             (map_func "<C-j>" "vim.lsp.buf.hover()" { mode = "i"; })
 
@@ -185,19 +263,21 @@
                   "objcpp"
                   "cuda"
                 ];
-                # root_markers = [ "compile_commands.json" "compile_flags.txt" ];
+                root_markers = [ "compile_commands.json" "compile_flags.txt" ];
               };
             };
+
+					cmake.enable = true;
 
           codebook = # C, Go, Java, JavaScript, Lua, Markdown, Odin, Plain Text, Python, Ruby, Rust, TOML, TypeScript, Zig
             {
               enable = true;
             };
 
-          cssls = # css
-            {
-              enable = true;
-            };
+          # cssls = # css
+          #   {
+          #     enable = true;
+          #   };
 
           #: XXX It started either way ...
           # #: See also: lua_ls and ./lazydev.nix
@@ -310,6 +390,24 @@
                     # options = {
                     #   nixvim.expr = ''(builtins.getFlake "${self}").packages.${pkgs.stdenv.hostPlatform.system}.default.options'';
                     # };
+										#: TODO Test is this makes any useful difference
+										# options = {
+										# 	nixos = {
+										# 		expr = ''
+										# 			let configs = (builtins.getFlake ("git+file://" + builtins.toString ./.)).nixosConfigurations; in (builtins.head (builtins.attrValues configs)).options
+										# 		'';
+										# 	};
+										# 	home_manager = {
+										# 		expr = ''
+										# 			let configs = (builtins.getFlake ("git+file://" + builtins.toString ./.)).homeConfigurations; in (builtins.head (builtins.attrValues configs)).options
+										# 		'';
+										# 	};
+										# 	darwin = {
+										# 		expr = ''
+										# 			let configs = (builtins.getFlake ("git+file://" + builtins.toString ./.)).darwinConfigurations; in (builtins.head (builtins.attrValues configs)).options
+										# 		'';
+										# 	};
+										# };
                   };
                 };
               };
@@ -320,6 +418,8 @@
           # {
           #   enable = true;
           # };
+
+					pyright.enable = true;
 
           # qmlls = # qml
           # {
@@ -396,6 +496,8 @@
                 filetypes = [ "yaml" ];
               };
             };
+
+					zk.enable = true;
 
           zls = # zig
             {

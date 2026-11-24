@@ -42,6 +42,7 @@ in
                 // {
                   statusline = [
                     "dap-repl"
+										"startup"
                   ];
                   winbar = [
                     "aerial"
@@ -271,11 +272,11 @@ in
 
             # Source: <https://github.com/nvim-lualine/lualine.nvim/tree/master/lua/lualine/extensions>
             extensions = [
-              # "fzf"
+              "fzf"
               # "lazy"
               "man"
               # "mason"
-              # "neo-tree"
+              "neo-tree"
               "nvim-dap-ui"
               "oil"
               "quickfix"

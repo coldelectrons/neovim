@@ -11,7 +11,7 @@ local opt = vim.opt -- allows usings {tables} to define some options.
 -- # format
 -- --------
 
-local tabLen = 4
+local tabLen = 2
 o.tabstop = tabLen
 o.softtabstop = tabLen
 o.shiftwidth = tabLen
@@ -36,7 +36,8 @@ o.cursorline = true
 opt.colorcolumn = { "100", "-1" }
 -- o.textwidth = 100
 
-o.wrap = false
+o.wrap = true
+o.linebreak = true
 o.showmatch = true
 o.showmode = false
 
@@ -64,13 +65,14 @@ opt.fillchars = {
 
 o.breakindent = true
 
-o.ruler = false
-o.signcolumn = "yes"
+o.ruler = true
+o.signcolumn = "yes:1"
 
 o.termguicolors = true
 
 -- o.winborder = ".,-,.,¦,˙,-,˙,¦" -- ¦·.ˍߺ˙¯‾
-opt.winborder = { "·", "¯", "·", "¦", "·", "ˍ", "·", "¦" }
+-- o.winborder = { "·", "¯", "·", "¦", "·", "ˍ", "·", "¦" }
+o.winborder = "rounded"
 
 -- ------
 -- # feel
@@ -82,12 +84,15 @@ o.smartcase = true
 o.inccommand = "split"
 o.virtualedit = "block"
 
-o.scrolloff = 999 -- 10 -- TEST
+o.scrolloff = 4
 o.sidescrolloff = 10
 
+o.foldcolumn = 0
 o.foldlevel = 99
+o.foldlevelstart = 99
 o.foldmethod = "indent"
 o.foldtext = ""
+o.foldenable = true
 
 o.smarttab = true
 o.expandtab = true
@@ -97,6 +102,7 @@ o.cindent = true
 opt.cinkeys:remove("0#") -- remove stupid tab de-indent
 opt.indentkeys:remove("0#") -- remove stupid tab de-indent
 
+-- o.mouse = "a";
 o.mouse = "nvc"
 o.selectmode = "key" -- "mouse"
 o.mousemodel = "extend"
@@ -119,6 +125,8 @@ opt.shortmess:append("as")
 
 o.showcmd = true
 o.showcmdloc = "statusline"
+
+o.laststatus = 3
 
 -- ---------
 -- # globals
@@ -162,6 +170,9 @@ require("vim._core.ui2").enable({
     },
   },
 })
+
+local progress = vim.ui.progress_status()
+o.completeopt:append("popup")
 
 o.exrc = true -- loads ./{.nvim.lua|.nvimrc|.exrc} -- See `:h exrc`
 

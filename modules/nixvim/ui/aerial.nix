@@ -18,7 +18,7 @@ in
 
       plugins = {
         aerial = {
-          enable = false;
+          enable = true;
           # INFO <https://github.com/stevearc/aerial.nvim/#options>
           settings = {
             attach_mode = "global";

@@ -9,7 +9,7 @@ in
       # see: <https://nix-community.github.io/nixvim/plugins/bufferline/index.html>
       plugins = {
         bufferline = {
-          enable = false; # true;
+          enable = true;
 
           # <https://nix-community.github.io/nixvim/plugins/bufferline/settings/index.html>
           settings = {
@@ -184,34 +184,136 @@ in
             };
           };
 
-          luaConfig.post = ''
-            do
-              local bl = require("bufferline")
-              local map = vim.keymap.set
-              local function blmap(lhs, rhs, opts, mode)
-                mode = mode or "n"
-                opts = vim.tbl_extend("force", { desc = "TODO: bufferline-key: " .. lhs , silent = true }, opts)
-                map(mode, lhs, rhs, opts)
-              end
-
-              blmap("H", function() bl.cycle(-1) end, { desc = "cycle prev buf" })
-              blmap("L", function() bl.cycle(1) end, { desc = "cycle next buf" })
-
-
-              blmap("<M-S-,>", function() bl.move(-1) end, { desc = "move buf pos left" }) -- h -> ,
-              blmap("<M-S-.>", function() bl.move(1) end, { desc = "move buf pos right" }) -- l -> .
-
-              for i=1, 9, 1 do
-                local i_str = tostring(i)
-                blmap("<leader>" .. i_str, function() bl.go_to(i) end, { desc = "goto buf " .. i_str})
-              end
-              blmap("<leader>0", function() bl.go_to(-1) end, { desc = "goto last buf"})
-
-              blmap("<leader>bd", function() bl.unpin_and_close() end, { desc = "buf unpin_and_close" })
-              blmap("<leader>x", function() bl.unpin_and_close() end, { desc = "buf unpin_and_close" })
-            end
-          '';
+          # luaConfig.post = ''
+          #   do
+          #     local bl = require("bufferline")
+          #     local map = vim.keymap.set
+          #     local function blmap(lhs, rhs, opts, mode)
+          #       mode = mode or "n"
+          #       opts = vim.tbl_extend("force", { desc = "TODO: bufferline-key: " .. lhs , silent = true }, opts)
+          #       map(mode, lhs, rhs, opts)
+          #     end
+          #
+          #     blmap("H", function() bl.cycle(-1) end, { desc = "cycle prev buf" })
+          #     blmap("L", function() bl.cycle(1) end, { desc = "cycle next buf" })
+          #
+          #
+          #     blmap("<M-S-,>", function() bl.move(-1) end, { desc = "move buf pos left" }) -- h -> ,
+          #     blmap("<M-S-.>", function() bl.move(1) end, { desc = "move buf pos right" }) -- l -> .
+          #
+          #     for i=1, 9, 1 do
+          #       local i_str = tostring(i)
+          #       blmap("<leader>" .. i_str, function() bl.go_to(i) end, { desc = "goto buf " .. i_str})
+          #     end
+          #     blmap("<leader>0", function() bl.go_to(-1) end, { desc = "goto last buf"})
+          #
+          #     blmap("<leader>bd", function() bl.unpin_and_close() end, { desc = "buf unpin_and_close" })
+          #     blmap("<leader>x", function() bl.unpin_and_close() end, { desc = "buf unpin_and_close" })
+          #   end
+          # '';
         };
+				keymaps = [
+					{
+						key = "<leader>b";
+						# action = "";
+						expand.__raw = ''
+							function() return require("which-key.extras").expand.buf() end
+						'';
+						options = {
+							desc = "[b]Buffers";
+							icon = "󰓩 ";
+						};
+						mode = "n";
+					}
+					{
+						key = "<M-S-,>";
+						action = 'lua require("bufferline").move(-1)';
+						options = {
+							desc = "move buf pos left";
+						};
+						mode = "n";
+					}
+					{
+						key = "<M-S-.>";
+						action = 'lua require("bufferline").move(1)';
+						options = {
+							desc = "move buf pos right";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bj";
+						action = "<cmd>BufferLinePick<CR>";
+						options = {
+							desc = "Jump";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bf";
+						action = "<cmd>Telescope buffers previewer=false<CR>";
+						options = {
+							desc = "Find";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bn";
+						action = "<cmd>BufferLineCycleNext<CR>";
+						options = {
+							desc = "Next";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bp";
+						action = "<cmd>BufferLineCyclePrev<CR>";
+						options = {
+							desc = "Previous";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>be";
+						action = "<cmd>BufferLinePickClose<CR>";
+						options = {
+							desc = "pick which buffer to close";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bh";
+						action = "<cmd>BufferLineCloseLeft<CR>";
+						options = {
+							desc = "close all to the left";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bl";
+						action = "<cmd>BufferLineCloseRight<CR>";
+						options = {
+							desc = "close all to the right";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bD";
+						action = "<cmd>BufferLineSortByDirectory<CR>";
+						options = {
+							desc = "sort by directory";
+						};
+						mode = "n";
+					}
+					{
+						key = "<leader>bL";
+						action = "<cmd>BufferLineSortByExtension<CR>";
+						options = {
+							desc = "sort by extension";
+						};
+						mode = "n";
+					}
+				];
 
       };
     };
