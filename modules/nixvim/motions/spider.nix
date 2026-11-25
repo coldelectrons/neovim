@@ -1,1 +1,0 @@
-{ plugins.spider.enable = true; }

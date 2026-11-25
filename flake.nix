@@ -6,10 +6,6 @@
     nixvim.url = "github:nix-community/nixvim";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
-    # tokyodark = {
-    #   url = "github:tiagovla/tokyodark.nvim";
-    #   flake = false;
-    # };
   };
 
   # TODO: a todo
