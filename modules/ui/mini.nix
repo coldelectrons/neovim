@@ -1,5 +1,8 @@
 _: {
   flake.nixvimModules.neovim = _: {
+    plugins.mini-cmdline.enable = true;
+    plugins.mini-clue.enable = true;
+
     plugins.mini = {
       enable = true;
       mockDevIcons = true;
@@ -10,6 +13,8 @@ _: {
           n_lines = 50;
           search_method = "cover_or_next";
         };
+        bracketed = { };
+        cursorword = { };
         # comment
         comment = {
           mappings = {
@@ -55,6 +60,7 @@ _: {
           };
           options.reindent_linewise = true;
         };
+
       };
     };
   };
