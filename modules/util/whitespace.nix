@@ -25,15 +25,17 @@ _: {
       };
     };
 
-    keymaps = [
-      {
-        mode = "n";
-        key = "<leader>lw";
-        action.__raw = "require('whitespace-nvim').trim()";
-        options = {
-          desc = "Whitespace trim";
+    keymaps =
+      let
+        lua = key: desc: body: {
+          inherit key;
+          mode = "n";
+          action.__raw = "function() ${body} end";
+          options.desc = desc;
         };
-      }
-    ];
+      in
+      [
+        (lua "<leader>lw" "Whitespace trim" "require('whitespace-nvim').trim()")
+      ];
   };
 }

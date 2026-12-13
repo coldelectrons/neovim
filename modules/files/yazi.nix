@@ -1,36 +1,22 @@
-_: {
-  flake.nixvimModules.neovim = { pkgs, ... }: {
-    extraPackages = with pkgs; [ yazi ];
+{
+  flake.nixvimModules.neovim =
+    # File manager: yazi.nvim (floating TUI). Root-dir / cwd, mirroring the find-files keys.
+    {
+      plugins.yazi.enable = true; # bakes the yazi binary via the module's `yazi` dependency
 
-    plugins.yazi = {
-      enable = true;
-
-      lazyLoad = {
-	settings = {
-	  cmd = [
-	    "Yazi"
-	  ];
-	};
-      };
+      keymaps = [
+        {
+          mode = "n";
+          key = "<leader>fy";
+          action.__raw = ''function() require("yazi").yazi() end'';
+          options.desc = "Yazi (current file)";
+        }
+        {
+          mode = "n";
+          key = "<leader>fY";
+          action.__raw = ''function() require("yazi").yazi(nil, vim.fn.getcwd()) end'';
+          options.desc = "Yazi (cwd)";
+        }
+      ];
     };
-
-    keymaps = [
-      {
-	mode = "n";
-	key = "<leader>e";
-	action = "<CMD>Yazi<CR>";
-	options = {
-	  desc = "󰪶 Yazi (current file)";
-	};
-      }
-      {
-	mode = "n";
-	key = "<leader>E";
-	action = "<CMD>Yazi toggle<CR>";
-	options = {
-	  desc = "󰪶 Yazi (resume)";
-	};
-      }
-    ];
-  };
 }

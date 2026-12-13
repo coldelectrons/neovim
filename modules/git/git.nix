@@ -23,12 +23,12 @@
 
     keymaps = [
       # Status and diffs
-      {
-        mode = "n";
-        key = "<leader>gg";
-        action = "<cmd>Neogit<CR>";
-        options.desc = "Status (stage, commit, push)";
-      }
+      # {
+      #   mode = "n";
+      #   key = "<leader>gg";
+      #   action = "<cmd>Neogit<CR>";
+      #   options.desc = "Status (stage, commit, push)";
+      # }
       {
         mode = "n";
         key = "<leader>gd";

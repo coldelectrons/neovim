@@ -1,5 +1,5 @@
 _: {
-  flake.nixvimModules.neovim = { lib, config, ... }: {
+  flake.nixvimModules.neovim = _: {
     # TODO: Integrations <https://github.com/stevearc/aerial.nvim/#third-party-integrations>:
     # - [ ] [Telescope](https://github.com/stevearc/aerial.nvim/#telescope)
     # - [ ] [LuaLine](https://github.com/stevearc/aerial.nvim/#lualine)

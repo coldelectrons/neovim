@@ -1,19 +1,15 @@
 _: {
-  flake.nixvimModules.neovim = { pkgs, lib, ... }:
-  let
-    inherit (lib.nixvim) mkraw;
-  in
-  {
+  flake.nixvimModules.neovim = _: {
     plugins.mini = {
       enable = true;
       mockDevIcons = true;
 
       modules = {
         # around/inside
-        # ai = {
-        #   n_lines = 50;
-        #   search_method = "cover_or_next";
-        # };
+        ai = {
+          n_lines = 50;
+          search_method = "cover_or_next";
+        };
         # comment
         comment = {
           mappings = {

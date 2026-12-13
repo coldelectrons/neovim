@@ -13,8 +13,12 @@
   # WARN: a warning
   # HACK: a hack
   outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake {
-      inherit inputs;
-    } (inputs.import-tree ./modules);
+    inputs@{ flake-parts, ... }:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [ (inputs.import-tree ./modules) ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+    };
 }

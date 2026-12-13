@@ -1,5 +1,5 @@
 # Builds the Neovim config as a standalone package (`nix run .#nvim`) and installs it through home-manager.
-{ inputs, ... }:
+{ inputs, self, ... }:
 {
   imports = [ inputs.nixvim.flakeModules.default ];
 
@@ -9,28 +9,18 @@
     checks.enable = true;
   };
 
-  perSystem =
-    { system, ... }:
-    {
-      nixvimConfigurations.nvim = inputs.nixvim.lib.evalNixvim {
+  perSystem = { system, pkgs, ... }: {
+    nixvimConfigurations = {
+      default = inputs.nixvim.lib.evalNixvim {
         inherit system;
-        modules = [
-          inputs.self.nixvimModules.neovim
-          # Build from this flake's nixpkgs; without it nixvim warns about the `follows` and the startup check fails
-          { nixpkgs.source = inputs.nixpkgs; }
-        ];
+        #NOTE: import all nixvimModules
+        modules = map (name: self.nixvimModules.${name}) (builtins.attrNames self.nixvimModules);
+        # modules = [
+        #   self.nixvimModules.default
+        #   # Build from this flake's nixpkgs; without it nixvim warns about the `follows` and the startup check fails
+        #   { nixpkgs.pkgs = pkgs; }
+        # ];
       };
     };
-
-  flake.homeModules.neovim =
-    { lib, pkgs, ... }:
-    let
-      nvim = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.nvim;
-    in
-    {
-      home.packages = [
-        nvim # IDE-like Neovim built by nixvim
-      ];
-      home.sessionVariables.EDITOR = lib.getExe nvim;
-    };
+  };
 }

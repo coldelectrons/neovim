@@ -67,10 +67,26 @@
     };
 
     # markdown-preview: live, scroll-synced Markdown preview in the browser, with full Mermaid rendering
-    plugins.markdown-preview = {
-      enable = false;
-      settings.theme = "dark";
-    };
+    # plugins.markdown-preview = {
+    #   enable = false;
+    #   settings.theme = "dark";
+    # };
+
+    autoCmd = [
+      {
+        event = [
+          "BufRead"
+          "BufNewFile"
+        ];
+        pattern = [
+          "*.txt"
+          "*.md"
+          "*.tex"
+          "LICENSE"
+        ];
+        command = "setlocal spell";
+      }
+    ];
 
     keymaps = [
       {
@@ -79,12 +95,12 @@
         action = "<cmd>RenderMarkdown toggle<CR>";
         options.desc = "Toggle Markdown rendering";
       }
-      {
-        mode = "n";
-        key = "<leader>pv";
-        action = "<cmd>MarkdownPreviewToggle<CR>";
-        options.desc = "Markdown preview (browser)";
-      }
+      # {
+      #   mode = "n";
+      #   key = "<leader>pv";
+      #   action = "<cmd>MarkdownPreviewToggle<CR>";
+      #   options.desc = "Markdown preview (browser)";
+      # }
     ];
   };
 }
