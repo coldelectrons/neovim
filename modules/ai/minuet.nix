@@ -26,31 +26,43 @@ _: {
       };
     };
 
-    plugins.blink-cmp = {
-      enable = true;
-      settings = {
-        keymap = {
-          # manual trigger for minuet completion
-          "<A-y>".__raw = "require('minuet').make_blink_map()";
+    keymaps =
+      let
+        lua = key: desc: body: {
+          inherit key;
+          mode = "n";
+          action.__raw = "function() ${body} end";
+          options.desc = desc;
         };
-      };
-      sources = {
-        default = [
-          "lsp"
-          "path"
-          "buffer"
-          "minuet"
-        ];
-        providers.minuet = {
-          name = "minuet";
-          module = "minuet.blink";
-          async = true;
-          timeout_ms = 3000; # >= provider's timeout
-          score_offset = 50;
-        };
-      };
-      # let's avoid unnecessary requests
-      completion.trigger.prefetch_on_insert = false;
-    };
+      in
+      [
+        (lua "<A-Y>" "Manual Minuet" "require('minuet').make_blink_map()")
+      ];
+    # plugins.blink-cmp = {
+    #   enable = true;
+    #   settings = {
+    #     keymap = {
+    #       # manual trigger for minuet completion
+    #       "<A-y>".__raw = "require('minuet').make_blink_map()";
+    #     };
+    #   };
+    #   sources = {
+    #     default = [
+    #       "lsp"
+    #       "path"
+    #       "buffer"
+    #       "minuet"
+    #     ];
+    #     providers.minuet = {
+    #       name = "minuet";
+    #       module = "minuet.blink";
+    #       async = true;
+    #       timeout_ms = 3000; # >= provider's timeout
+    #       score_offset = 50;
+    #     };
+    #   };
+    # };
+    # let's avoid unnecessary requests
+    # completion.trigger.prefetch_on_insert = false;
   };
 }
