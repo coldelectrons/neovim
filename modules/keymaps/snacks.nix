@@ -45,7 +45,13 @@
         .option("showtabline", { off = 0, on = vim.o.showtabline > 0 and vim.o.showtabline or 2, name = "Tabline" })
         :map("<leader>uA")
       Snacks.toggle.zoom():map("<leader>wm"):map("<leader>uZ")
+      -- Snacks.toggle({
+      --   name = "Minuet autocomplete",
+      --   get = function() return require("minuet.config").config.signcolumn end,
+      --   set = function(state) require("gitsigns").toggle_signs(state) end,
+      -- }):map("<leader>uM")
     '';
+    # TODO: make Minuet toggle show up in Snacks toggles
 
     keymaps =
       let

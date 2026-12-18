@@ -197,7 +197,7 @@ _: {
         zk.enable = true;
       };
 
-      # 
+      #
       # luaConfig.post = ''
       #   do
       #     local augroup = vim.api.nvim_create_augroup
@@ -292,6 +292,7 @@ _: {
       nixfmt
       alejandra
       clang-tools
+			deadnix
     ];
 
     extraPlugins = with pkgs.vimPlugins; [

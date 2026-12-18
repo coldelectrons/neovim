@@ -11,7 +11,7 @@ _: {
 
         provider_options = {
           openai_fim_compatible = {
-            api_key = "none";
+            api_key = "TERM";
             end_point = "https://localhost:11434/v1/completions";
             model = "qwen2.5-coder:7b";
             name = "Ollama";
@@ -22,7 +22,7 @@ _: {
             stream = true;
           };
         };
-
+        blink.enable_auto_complete = false; # keep it manual
       };
     };
 
@@ -34,9 +34,19 @@ _: {
           action.__raw = "function() ${body} end";
           options.desc = desc;
         };
+        cmd = key: desc: command: {
+          inherit key;
+          mode = "n";
+          action = command;
+          options = {
+            silent = true;
+            inherit desc;
+          };
+        };
       in
       [
-        (lua "<A-Y>" "Manual Minuet" "require('minuet').make_blink_map()")
+        (lua "<leader>ay" "Manual Minuet" "require('minuet').make_blink_map()")
+        (cmd "<leader>uM" "Toggle Minuet Auto" "<cmd>Minuet blink toggle<cr>")
       ];
     # plugins.blink-cmp = {
     #   enable = true;
