@@ -21,15 +21,15 @@ _: {
             "path"
             "snippets"
             "buffer"
-            "minuet"
+            # "minuet"
           ];
-          sources.providers.minuet = {
-            name = "minuet";
-            module = "minuet.blink";
-            async = true;
-            timeout_ms = 3000; # >= provider's timeout
-            score_offset = 50;
-          };
+          # sources.providers.minuet = {
+          #   name = "minuet";
+          #   module = "minuet.blink";
+          #   async = true;
+          #   timeout_ms = 3000; # >= provider's timeout
+          #   score_offset = 50;
+          # };
           appearance = {
             nerd_font_variant = "normal";
             # use_nvim_cmp_as_default = true;

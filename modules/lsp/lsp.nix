@@ -7,8 +7,12 @@ _: {
     plugins.lsp-format = {
       enable = true;
       settings = {
-        yaml = { tabwidth=2; };
-        python = { tabwidth=4; };
+        yaml = {
+          tabwidth = 2;
+        };
+        python = {
+          tabwidth = 4;
+        };
       };
     };
 
@@ -57,7 +61,9 @@ _: {
 
         # ast_grep = { enable = true; }; # c-like *
         # c / c++
-        ccls = { enable = true; };
+        ccls = {
+          enable = true;
+        };
         clangd = {
           enable = true;
           config = {
@@ -74,7 +80,10 @@ _: {
               "objcpp"
               "cuda"
             ];
-            root_markers = [ "compile_commands.json" "compile_flags.txt" ];
+            root_markers = [
+              "compile_commands.json"
+              "compile_flags.txt"
+            ];
           };
         };
 
@@ -292,7 +301,7 @@ _: {
       nixfmt
       alejandra
       clang-tools
-			deadnix
+      deadnix
     ];
 
     extraPlugins = with pkgs.vimPlugins; [
